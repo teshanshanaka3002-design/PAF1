@@ -9,7 +9,7 @@ public class HubApplication {
 
 	public static void main(String[] args) {
 		Dotenv dotenv = Dotenv.configure()
-				.directory("..")
+				.directory(".")
 				.filename(".env")
 				.ignoreIfMissing()
 				.load();
@@ -23,7 +23,7 @@ public class HubApplication {
 		if (mongoUri == null || mongoUri.isEmpty()) {
 			System.err.println("\n\u001B[31m################################################################");
 			System.err.println("CRITICAL ERROR: Environment variables are missing!");
-			System.err.println("Please create a '.env' file in the root directory (parent of 'backend').");
+			System.err.println("Please create a '.env' file in the 'backend' directory.");
 			System.err.println("You can use '.env.example' as a template.");
 			System.err.println("################################################################\u001B[0m\n");
 			
